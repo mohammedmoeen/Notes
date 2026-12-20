@@ -1,0 +1,196 @@
+import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+
+import '../../../../constants.dart';
+import '../../data/models/note_model.dart';
+import 'custom_buttom.dart';
+import 'custom_text_field.dart';
+
+class BodyForm extends StatelessWidget {
+  const BodyForm({
+    super.key,
+    required this.textEditingControllerTitle,
+    required this.textEditingControllerSubTitle,
+    required this.textEditingControllerDate,
+    required this.textEditingControllerTime,
+    required this.formKey,
+    this.isEditing = false,
+    this.note,
+  });
+
+  final TextEditingController textEditingControllerTitle;
+  final TextEditingController textEditingControllerSubTitle;
+  final TextEditingController textEditingControllerDate;
+  final TextEditingController textEditingControllerTime;
+  final GlobalKey<FormState> formKey;
+  final bool isEditing;
+  final NoteModel? note;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          isEditing ? 'Edit Note' : 'Add Note',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
+
+        SizedBox(height: 24),
+
+        CustomTextField(
+          textEditingController: textEditingControllerTitle,
+          hintText: 'Flutter tips',
+          labelText: 'Title',
+          icon: Icons.title,
+          textInputType: TextInputType.text,
+          isRequired: true,
+        ),
+
+        SizedBox(height: 16),
+
+        CustomTextField(
+          textEditingController: textEditingControllerSubTitle,
+          hintText: 'Enter task description',
+          labelText: 'Content',
+          icon: Icons.content_paste,
+          maxLines: 3,
+          maxLength: 160,
+          textInputType: TextInputType.multiline,
+        ),
+
+        SizedBox(height: 16),
+
+        Row(
+          children: [
+            Expanded(
+              child: CustomTextField(
+                textEditingController: textEditingControllerDate,
+                hintText: 'Select Date',
+                labelText: 'Date',
+                icon: Icons.calendar_month,
+                onTap: () {
+                  selectDate(context);
+                },
+                readOnly: true,
+              ),
+            ),
+
+            SizedBox(width: 12),
+
+            Expanded(
+              child: CustomTextField(
+                textEditingController: textEditingControllerTime,
+                hintText: 'Select Time',
+                labelText: 'Time',
+                icon: Icons.access_time,
+                onTap: () {
+                  selectTime(context);
+                },
+                readOnly: true,
+              ),
+            ),
+          ],
+        ),
+
+        SizedBox(height: 24),
+
+        CustomButton(
+          text: isEditing ? 'Save Changes' : 'Add',
+          function: () async {
+            if (formKey.currentState!.validate()) {
+              formKey.currentState!.save();
+
+              if (isEditing) {
+                await updateNote(context);
+              } else {
+                await addNote(context);
+              }
+            }
+          },
+        ),
+        SizedBox(height: 12),
+
+        TextButton(
+          onPressed: () async {
+            if (isEditing) {
+              await note!.delete();
+
+              Navigator.pop(context);
+            } else {
+              Navigator.pop(context);
+            }
+          },
+          child: Text(
+            isEditing ? 'Delete Note' : 'Cancel',
+            style: TextStyle(fontSize: 16, color: Colors.red),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> addNote(BuildContext context) async {
+    final note = NoteModel(
+      title: textEditingControllerTitle.text.trim(),
+      subTitle: textEditingControllerSubTitle.text.trim(),
+      date: textEditingControllerDate.text,
+      time: textEditingControllerTime.text,
+    );
+
+    final box = Hive.box<NoteModel>(kNotesBox);
+
+    await box.add(note);
+
+    if (context.mounted) {
+      Navigator.pop(context);
+    }
+  }
+
+  Future<void> updateNote(BuildContext context) async {
+    note!.title = textEditingControllerTitle.text.trim();
+
+    note!.subTitle = textEditingControllerSubTitle.text.trim();
+
+    note!.date = textEditingControllerDate.text;
+
+    note!.time = textEditingControllerTime.text;
+
+    await note!.save();
+
+    if (context.mounted) {
+      Navigator.pop(context);
+    }
+  }
+
+  Future<void> selectDate(BuildContext context) async {
+    final now = DateTime.now();
+
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateUtils.dateOnly(now),
+      lastDate: DateTime(2100),
+    );
+
+    if (pickedDate != null && context.mounted) {
+      textEditingControllerDate.text =
+          '${pickedDate.day.toString().padLeft(2, '0')}/'
+          '${pickedDate.month.toString().padLeft(2, '0')}/'
+          '${pickedDate.year}';
+    }
+  }
+
+  Future<void> selectTime(BuildContext context) async {
+    final TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (pickedTime != null && context.mounted) {
+      textEditingControllerTime.text =
+          '${pickedTime.hour.toString().padLeft(2, '0')}:'
+          '${pickedTime.minute.toString().padLeft(2, '0')}';
+    }
+  }
+}
