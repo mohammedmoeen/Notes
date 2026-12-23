@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/service/notification_service.dart';
 import 'feature/home_feature/data/models/note_model.dart';
+import 'feature/home_feature/presentesion/cubits/notes_cubit/notes_cubit.dart';
 import 'feature/home_feature/presentesion/views/homePage.dart';
 
 void main() async {
@@ -13,7 +15,7 @@ void main() async {
   await Hive.openBox<NoteModel>(AppConstants.kNotesBox);
   await NotificationService.init();
 
-  runApp(const MyApp());
+  runApp(BlocProvider(create: (context) => NotesCubit(), child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
