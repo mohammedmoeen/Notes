@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:untitledtest/core/constants/app_strings.dart';
 
-import '../../../../constants.dart';
-import '../../../../core/notification_service.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/service/notification_service.dart';
 import '../../data/models/note_model.dart';
 import '../widgets/cards_note.dart';
 import '../widgets/defult_page.dart';
@@ -18,7 +19,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  final box = Hive.box<NoteModel>(kNotesBox);
+  final box = Hive.box<NoteModel>(AppConstants.kNotesBox);
   late final StreamSubscription<BoxEvent> subscription;
   @override
   void initState() {
@@ -34,7 +35,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Notes App', style: TextStyle(fontSize: 20)),
+        title: Text(AppStrings.appName, style: TextStyle(fontSize: 20)),
         centerTitle: true,
         actions: [
           IconButton(
@@ -44,9 +45,9 @@ class _HomeState extends State<Home> {
 
               if (!allowed) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('Permission denied')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(AppStrings.permissionDenied)),
+                  );
                 }
 
                 return;
@@ -54,8 +55,8 @@ class _HomeState extends State<Home> {
 
               await NotificationService.scheduleNotification(
                 id: 999999,
-                title: 'Task Reminder',
-                body: 'Your notification is working!',
+                title: AppStrings.titleTask,
+                body: AppStrings.bodyTask,
                 dateTime: DateTime.now().add(Duration(seconds: 15)),
               );
             },

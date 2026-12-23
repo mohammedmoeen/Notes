@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:untitledtest/core/constants/app_strings.dart';
 
-import '../../../../constants.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/widgets/custom_text_field.dart';
 import '../../data/models/note_model.dart';
-import 'custom_buttom.dart';
-import 'custom_text_field.dart';
+import '../../../../core/widgets/custom_buttom.dart';
 
 class BodyForm extends StatelessWidget {
   const BodyForm({
@@ -32,7 +33,7 @@ class BodyForm extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          isEditing ? 'Edit Note' : 'Add Note',
+          isEditing ? AppStrings.editNote : AppStrings.addNote,
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
 
@@ -40,8 +41,8 @@ class BodyForm extends StatelessWidget {
 
         CustomTextField(
           textEditingController: textEditingControllerTitle,
-          hintText: 'Flutter tips',
-          labelText: 'Title',
+          hintText: AppStrings.titleHint,
+          labelText: AppStrings.title,
           icon: Icons.title,
           textInputType: TextInputType.text,
           isRequired: true,
@@ -51,7 +52,7 @@ class BodyForm extends StatelessWidget {
 
         CustomTextField(
           textEditingController: textEditingControllerSubTitle,
-          hintText: 'Enter task description',
+          hintText: AppStrings.contentHint,
           labelText: 'Content',
           icon: Icons.content_paste,
           maxLines: 3,
@@ -66,8 +67,8 @@ class BodyForm extends StatelessWidget {
             Expanded(
               child: CustomTextField(
                 textEditingController: textEditingControllerDate,
-                hintText: 'Select Date',
-                labelText: 'Date',
+                hintText: AppStrings.selectDate,
+                labelText: AppStrings.date,
                 icon: Icons.calendar_month,
                 onTap: () {
                   selectDate(context);
@@ -81,8 +82,8 @@ class BodyForm extends StatelessWidget {
             Expanded(
               child: CustomTextField(
                 textEditingController: textEditingControllerTime,
-                hintText: 'Select Time',
-                labelText: 'Time',
+                hintText: AppStrings.selectTime,
+                labelText: AppStrings.time,
                 icon: Icons.access_time,
                 onTap: () {
                   selectTime(context);
@@ -96,7 +97,7 @@ class BodyForm extends StatelessWidget {
         SizedBox(height: 24),
 
         CustomButton(
-          text: isEditing ? 'Save Changes' : 'Add',
+          text: isEditing ? AppStrings.saveChanges : AppStrings.add,
           function: () async {
             if (formKey.currentState!.validate()) {
               formKey.currentState!.save();
@@ -122,7 +123,7 @@ class BodyForm extends StatelessWidget {
             }
           },
           child: Text(
-            isEditing ? 'Delete Note' : 'Cancel',
+            isEditing ? AppStrings.deleteNote : AppStrings.cancel,
             style: TextStyle(fontSize: 16, color: Colors.red),
           ),
         ),
@@ -138,7 +139,7 @@ class BodyForm extends StatelessWidget {
       time: textEditingControllerTime.text,
     );
 
-    final box = Hive.box<NoteModel>(kNotesBox);
+    final box = Hive.box<NoteModel>(AppConstants.kNotesBox);
 
     await box.add(note);
 

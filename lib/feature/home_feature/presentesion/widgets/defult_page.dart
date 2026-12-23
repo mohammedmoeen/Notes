@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_strings.dart';
+
 class DefultPage extends StatelessWidget {
   const DefultPage({super.key});
 
@@ -12,12 +14,12 @@ class DefultPage extends StatelessWidget {
           Icon(Icons.assignment_outlined, size: 80, color: Colors.grey),
           SizedBox(height: 16),
           Text(
-            'No Tasks Yet',
+            AppStrings.noTasks,
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 8),
           Text(
-            'Add your first task to get started',
+            AppStrings.emptyDescription,
             style: TextStyle(fontSize: 14, color: Colors.grey),
           ),
         ],

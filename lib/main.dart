@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'constants.dart';
-import 'core/notification_service.dart';
+import 'core/constants/app_constants.dart';
+import 'core/service/notification_service.dart';
 import 'feature/home_feature/data/models/note_model.dart';
 import 'feature/home_feature/presentesion/views/homePage.dart';
 
@@ -10,7 +10,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   Hive.registerAdapter(NoteModelAdapter());
-  await Hive.openBox<NoteModel>(kNotesBox);
+  await Hive.openBox<NoteModel>(AppConstants.kNotesBox);
   await NotificationService.init();
 
   runApp(const MyApp());

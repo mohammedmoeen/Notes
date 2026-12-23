@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:untitledtest/core/constants/app_strings.dart';
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
@@ -32,7 +33,7 @@ class CustomTextField extends StatelessWidget {
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
         if (isRequired && (value?.trim().isEmpty ?? true)) {
-          return 'Field is required';
+          return AppStrings.requiredField;
         }
         return null;
       },

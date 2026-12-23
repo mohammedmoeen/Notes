@@ -2,6 +2,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../constants/app_constants.dart';
+
 class NotificationService {
   static final notifications = FlutterLocalNotificationsPlugin();
 
@@ -40,8 +42,8 @@ class NotificationService {
   }) async {
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
-        'tasks_channel',
-        'Task Reminders',
+        AppConstants.tasksChannel,
+        AppConstants.taskReminders,
         importance: Importance.high,
         priority: Priority.high,
       ),

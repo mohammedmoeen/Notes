@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../data/models/note_model.dart';
 
 class Note extends StatelessWidget {
@@ -73,7 +74,9 @@ class Note extends StatelessWidget {
               SizedBox(height: 12),
 
               Text(
-                note.isCompleted ? "Completed" : "Not Completed",
+                note.isCompleted
+                    ? AppStrings.completed
+                    : AppStrings.notCompleted,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
               ),
             ],
