@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_sizes.dart';
 import '../../data/models/note_model.dart';
 import '../views/edit_note.dart';
 import 'note.dart';
@@ -11,7 +12,7 @@ class CardsNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(top: 0, left: 16, right: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.spacingL),
       child: GestureDetector(
         onTap: () {
           Navigator.push(

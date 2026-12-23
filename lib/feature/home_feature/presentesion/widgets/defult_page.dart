@@ -1,26 +1,42 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_strings.dart';
+import 'package:untitledtest/core/constants/app_colors.dart';
+import 'package:untitledtest/core/constants/app_sizes.dart';
+import 'package:untitledtest/core/constants/app_strings.dart';
 
 class DefultPage extends StatelessWidget {
   const DefultPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.assignment_outlined, size: 80, color: Colors.grey),
-          SizedBox(height: 16),
+          Icon(
+            Icons.assignment_outlined,
+            size: AppSizes.iconExtraLarge,
+            color: AppColors.grey,
+          ),
+
+          SizedBox(height: AppSizes.spacingL),
+
           Text(
             AppStrings.noTasks,
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: AppSizes.fontHeading,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          SizedBox(height: 8),
+
+          SizedBox(height: AppSizes.spacingS),
+
           Text(
             AppStrings.emptyDescription,
-            style: TextStyle(fontSize: 14, color: Colors.grey),
+            style: TextStyle(
+              fontSize: AppSizes.fontSmall,
+              color: AppColors.grey,
+            ),
           ),
         ],
       ),

@@ -35,7 +35,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppStrings.appName, style: TextStyle(fontSize: 20)),
+        title: const Text(AppStrings.appName, style: TextStyle(fontSize: 20)),
         centerTitle: true,
         actions: [
           IconButton(

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:untitledtest/core/constants/app_strings.dart';
 
+import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
+
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
     super.key,
@@ -44,20 +47,31 @@ class CustomTextField extends StatelessWidget {
       readOnly: readOnly,
       onTap: onTap,
       decoration: InputDecoration(
-        fillColor: Colors.transparent,
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.grey),
+        fillColor: AppColors.transparent,
+
+        enabledBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.grey),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.blue.shade900),
+
+        focusedBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.focusedBorder),
         ),
+
         hintText: hintText,
-        hintStyle: TextStyle(color: Colors.blueGrey),
+
+        hintStyle: const TextStyle(color: AppColors.hint),
+
         filled: true,
-        prefixIcon: Icon(icon, color: Colors.black),
+
+        prefixIcon: Icon(icon, color: AppColors.black),
+
         labelText: labelText,
-        labelStyle: TextStyle(color: Colors.black),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+
+        labelStyle: const TextStyle(color: AppColors.black),
+
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        ),
       ),
     );
   }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_sizes.dart';
 import '../../data/models/note_model.dart';
 import '../widgets/body_form.dart';
 
 class EditNote extends StatefulWidget {
   const EditNote({super.key, required this.note});
+
   final NoteModel note;
 
   @override
@@ -18,9 +20,11 @@ class _EditNoteState extends State<EditNote> {
   late final TextEditingController textEditingControllerSubTitle;
   late final TextEditingController textEditingControllerDate;
   late final TextEditingController textEditingControllerTime;
+
   @override
   void initState() {
     super.initState();
+
     textEditingControllerTitle = TextEditingController(text: widget.note.title);
 
     textEditingControllerSubTitle = TextEditingController(
@@ -42,13 +46,12 @@ class _EditNoteState extends State<EditNote> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-
       body: SafeArea(
         child: Form(
           key: formKey,
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSizes.spacingL),
               child: BodyForm(
                 textEditingControllerTitle: textEditingControllerTitle,
                 textEditingControllerSubTitle: textEditingControllerSubTitle,

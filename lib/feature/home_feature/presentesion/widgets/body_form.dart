@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
-import 'package:untitledtest/core/constants/app_strings.dart';
 
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_sizes.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/custom_text_field.dart';
-import '../../data/models/note_model.dart';
 import '../../../../core/widgets/custom_buttom.dart';
+import '../../data/models/note_model.dart';
 
 class BodyForm extends StatelessWidget {
   const BodyForm({
@@ -23,6 +25,7 @@ class BodyForm extends StatelessWidget {
   final TextEditingController textEditingControllerSubTitle;
   final TextEditingController textEditingControllerDate;
   final TextEditingController textEditingControllerTime;
+
   final GlobalKey<FormState> formKey;
   final bool isEditing;
   final NoteModel? note;
@@ -34,10 +37,13 @@ class BodyForm extends StatelessWidget {
       children: [
         Text(
           isEditing ? AppStrings.editNote : AppStrings.addNote,
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: AppSizes.fontExtraLarge,
+            fontWeight: FontWeight.bold,
+          ),
         ),
 
-        SizedBox(height: 24),
+        const SizedBox(height: AppSizes.spacingXXL),
 
         CustomTextField(
           textEditingController: textEditingControllerTitle,
@@ -48,19 +54,19 @@ class BodyForm extends StatelessWidget {
           isRequired: true,
         ),
 
-        SizedBox(height: 16),
+        const SizedBox(height: AppSizes.spacingL),
 
         CustomTextField(
           textEditingController: textEditingControllerSubTitle,
           hintText: AppStrings.contentHint,
-          labelText: 'Content',
+          labelText: AppStrings.content,
           icon: Icons.content_paste,
           maxLines: 3,
           maxLength: 160,
           textInputType: TextInputType.multiline,
         ),
 
-        SizedBox(height: 16),
+        const SizedBox(height: AppSizes.spacingL),
 
         Row(
           children: [
@@ -77,7 +83,7 @@ class BodyForm extends StatelessWidget {
               ),
             ),
 
-            SizedBox(width: 12),
+            const SizedBox(width: AppSizes.spacingM),
 
             Expanded(
               child: CustomTextField(
@@ -94,7 +100,7 @@ class BodyForm extends StatelessWidget {
           ],
         ),
 
-        SizedBox(height: 24),
+        const SizedBox(height: AppSizes.spacingXXL),
 
         CustomButton(
           text: isEditing ? AppStrings.saveChanges : AppStrings.add,
@@ -110,21 +116,25 @@ class BodyForm extends StatelessWidget {
             }
           },
         ),
-        SizedBox(height: 12),
+
+        const SizedBox(height: AppSizes.spacingM),
 
         TextButton(
           onPressed: () async {
             if (isEditing) {
               await note!.delete();
+            }
 
-              Navigator.pop(context);
-            } else {
+            if (context.mounted) {
               Navigator.pop(context);
             }
           },
           child: Text(
             isEditing ? AppStrings.deleteNote : AppStrings.cancel,
-            style: TextStyle(fontSize: 16, color: Colors.red),
+            style: const TextStyle(
+              fontSize: AppSizes.fontMedium,
+              color: AppColors.error,
+            ),
           ),
         ),
       ],

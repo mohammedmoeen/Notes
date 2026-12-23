@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({super.key, required this.text, required this.function});
@@ -10,22 +12,22 @@ class CustomButton extends StatelessWidget {
       onTap: function,
       child: Container(
         width: double.infinity,
-        height: 55,
+        height: AppSizes.buttonHeight,
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF4A90E2), Color(0xFF003399)],
+            colors: [AppColors.primary, AppColors.secondary],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
         ),
         child: Center(
           child: Text(
             text,
             style: const TextStyle(
-              fontSize: 18,
+              fontSize: AppSizes.fontLarge,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AppColors.white,
               letterSpacing: 1.2,
             ),
           ),

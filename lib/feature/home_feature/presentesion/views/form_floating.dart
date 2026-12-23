@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_sizes.dart';
 import '../widgets/body_form.dart';
 
 class FormFloating extends StatefulWidget {
@@ -34,12 +35,7 @@ class _FormFloatingState extends State<FormFloating> {
       key: formKey,
       child: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            top: 16,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-          ),
+          padding: EdgeInsets.all(AppSizes.spacingL),
           child: BodyForm(
             textEditingControllerTitle: textEditingControllerTitle,
             textEditingControllerSubTitle: textEditingControllerSubTitle,
