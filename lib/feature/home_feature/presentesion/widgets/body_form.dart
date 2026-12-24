@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
+import 'package:untitledtest/feature/home_feature/presentesion/widgets/text_button_cansel_delete.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/custom_text_field.dart';
-import '../../../../core/widgets/custom_buttom.dart';
 import '../../data/models/note_model.dart';
+import 'body_form_date_time.dart';
+import 'button_add_abdate.dart';
 
 class BodyForm extends StatelessWidget {
   const BodyForm({
@@ -68,140 +67,27 @@ class BodyForm extends StatelessWidget {
 
         const SizedBox(height: AppSizes.spacingL),
 
-        Row(
-          children: [
-            Expanded(
-              child: CustomTextField(
-                textEditingController: textEditingControllerDate,
-                hintText: AppStrings.selectDate,
-                labelText: AppStrings.date,
-                icon: Icons.calendar_month,
-                onTap: () {
-                  selectDate(context);
-                },
-                readOnly: true,
-              ),
-            ),
-
-            const SizedBox(width: AppSizes.spacingM),
-
-            Expanded(
-              child: CustomTextField(
-                textEditingController: textEditingControllerTime,
-                hintText: AppStrings.selectTime,
-                labelText: AppStrings.time,
-                icon: Icons.access_time,
-                onTap: () {
-                  selectTime(context);
-                },
-                readOnly: true,
-              ),
-            ),
-          ],
+        BodyFormDateTime(
+          textEditingControllerDate: textEditingControllerDate,
+          textEditingControllerTime: textEditingControllerTime,
         ),
 
         const SizedBox(height: AppSizes.spacingXXL),
 
-        CustomButton(
-          text: isEditing ? AppStrings.saveChanges : AppStrings.add,
-          function: () async {
-            if (formKey.currentState!.validate()) {
-              formKey.currentState!.save();
-
-              if (isEditing) {
-                await updateNote(context);
-              } else {
-                await addNote(context);
-              }
-            }
-          },
+        ButtonAddUpdate(
+          isEditing: isEditing,
+          formKey: formKey,
+          note: note,
+          textEditingControllerTitle: textEditingControllerTitle,
+          textEditingControllerSubTitle: textEditingControllerSubTitle,
+          textEditingControllerDate: textEditingControllerDate,
+          textEditingControllerTime: textEditingControllerTime,
         ),
 
         const SizedBox(height: AppSizes.spacingM),
 
-        TextButton(
-          onPressed: () async {
-            if (isEditing) {
-              await note!.delete();
-            }
-
-            if (context.mounted) {
-              Navigator.pop(context);
-            }
-          },
-          child: Text(
-            isEditing ? AppStrings.deleteNote : AppStrings.cancel,
-            style: const TextStyle(
-              fontSize: AppSizes.fontMedium,
-              color: AppColors.error,
-            ),
-          ),
-        ),
+        TextButtonCanselDelete(isEditing: isEditing, note: note),
       ],
     );
-  }
-
-  Future<void> addNote(BuildContext context) async {
-    final note = NoteModel(
-      title: textEditingControllerTitle.text.trim(),
-      subTitle: textEditingControllerSubTitle.text.trim(),
-      date: textEditingControllerDate.text,
-      time: textEditingControllerTime.text,
-    );
-
-    final box = Hive.box<NoteModel>(AppConstants.kNotesBox);
-
-    await box.add(note);
-
-    if (context.mounted) {
-      Navigator.pop(context);
-    }
-  }
-
-  Future<void> updateNote(BuildContext context) async {
-    note!.title = textEditingControllerTitle.text.trim();
-
-    note!.subTitle = textEditingControllerSubTitle.text.trim();
-
-    note!.date = textEditingControllerDate.text;
-
-    note!.time = textEditingControllerTime.text;
-
-    await note!.save();
-
-    if (context.mounted) {
-      Navigator.pop(context);
-    }
-  }
-
-  Future<void> selectDate(BuildContext context) async {
-    final now = DateTime.now();
-
-    final DateTime? pickedDate = await showDatePicker(
-      context: context,
-      initialDate: now,
-      firstDate: DateUtils.dateOnly(now),
-      lastDate: DateTime(2100),
-    );
-
-    if (pickedDate != null && context.mounted) {
-      textEditingControllerDate.text =
-          '${pickedDate.day.toString().padLeft(2, '0')}/'
-          '${pickedDate.month.toString().padLeft(2, '0')}/'
-          '${pickedDate.year}';
-    }
-  }
-
-  Future<void> selectTime(BuildContext context) async {
-    final TimeOfDay? pickedTime = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
-
-    if (pickedTime != null && context.mounted) {
-      textEditingControllerTime.text =
-          '${pickedTime.hour.toString().padLeft(2, '0')}:'
-          '${pickedTime.minute.toString().padLeft(2, '0')}';
-    }
   }
 }

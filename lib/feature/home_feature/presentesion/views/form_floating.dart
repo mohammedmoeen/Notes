@@ -25,7 +25,10 @@ class _FormFloatingState extends State<FormFloating> {
       TextEditingController();
   @override
   void dispose() {
-    disposeAll();
+    textEditingControllerTitle.dispose();
+    textEditingControllerSubTitle.dispose();
+    textEditingControllerDate.dispose();
+    textEditingControllerTime.dispose();
     super.dispose();
   }
 
@@ -46,12 +49,5 @@ class _FormFloatingState extends State<FormFloating> {
         ),
       ),
     );
-  }
-
-  void disposeAll() {
-    textEditingControllerTitle.dispose();
-    textEditingControllerSubTitle.dispose();
-    textEditingControllerDate.dispose();
-    textEditingControllerTime.dispose();
   }
 }

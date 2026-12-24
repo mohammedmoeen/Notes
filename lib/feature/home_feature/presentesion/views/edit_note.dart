@@ -38,7 +38,10 @@ class _EditNoteState extends State<EditNote> {
 
   @override
   void dispose() {
-    disposeAll();
+    textEditingControllerTitle.dispose();
+    textEditingControllerSubTitle.dispose();
+    textEditingControllerDate.dispose();
+    textEditingControllerTime.dispose();
     super.dispose();
   }
 
@@ -46,32 +49,23 @@ class _EditNoteState extends State<EditNote> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: SafeArea(
-        child: Form(
-          key: formKey,
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSizes.spacingL),
-              child: BodyForm(
-                textEditingControllerTitle: textEditingControllerTitle,
-                textEditingControllerSubTitle: textEditingControllerSubTitle,
-                textEditingControllerDate: textEditingControllerDate,
-                textEditingControllerTime: textEditingControllerTime,
-                formKey: formKey,
-                isEditing: true,
-                note: widget.note,
-              ),
+      body: Form(
+        key: formKey,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSizes.spacingL),
+            child: BodyForm(
+              textEditingControllerTitle: textEditingControllerTitle,
+              textEditingControllerSubTitle: textEditingControllerSubTitle,
+              textEditingControllerDate: textEditingControllerDate,
+              textEditingControllerTime: textEditingControllerTime,
+              formKey: formKey,
+              isEditing: true,
+              note: widget.note,
             ),
           ),
         ),
       ),
     );
-  }
-
-  void disposeAll() {
-    textEditingControllerTitle.dispose();
-    textEditingControllerSubTitle.dispose();
-    textEditingControllerDate.dispose();
-    textEditingControllerTime.dispose();
   }
 }
