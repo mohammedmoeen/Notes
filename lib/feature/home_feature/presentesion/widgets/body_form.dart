@@ -16,7 +16,6 @@ class BodyForm extends StatelessWidget {
     required this.textEditingControllerDate,
     required this.textEditingControllerTime,
     required this.formKey,
-    this.isEditing = false,
     this.note,
   });
 
@@ -26,9 +25,8 @@ class BodyForm extends StatelessWidget {
   final TextEditingController textEditingControllerTime;
 
   final GlobalKey<FormState> formKey;
-  final bool isEditing;
   final NoteModel? note;
-
+  bool get isEditing => note != null;
   @override
   Widget build(BuildContext context) {
     return Column(
